@@ -2,11 +2,17 @@
 
 ![license](https://img.shields.io/badge/license-MIT-blue) ![Next.js](https://img.shields.io/badge/Next.js-16-black) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Prisma%207-4169E1) ![iOS](https://img.shields.io/badge/iOS-SwiftUI-F05138)
 
-OrdeX is an order-management system I built for a wallpaper-installation business: intake, preparation, scheduling, payment and delivery. This repository holds the full source code: the Next.js web app, the API, the workflow engine, background workers, integrations and the companion iOS app. It also includes a Hebrew RTL demo you can open with fictional orders.
+OrdeX is an independent SaaS project (in active development) for order management: intake, preparation, scheduling, payment and delivery. This repository holds the full source code: the Next.js web app, the API, the workflow engine, background workers, integrations and the companion iOS app. It also includes a Hebrew RTL demo you can open with fictional orders.
 
 ![OrdeX demo: order queue and order detail with the five-step workflow](docs/preview.png)
 
 **Try it:** [open the live demo](https://shachafemanoel.github.io/ordex-portfolio/demo/), or download [`demo/index.html`](demo/index.html) and open it in a browser. It's one self-contained file with no install, network calls or accounts.
+
+> Project status and data policy
+>
+> - Independent SaaS project under active development
+> - All examples, seeds and demos use fictional/synthetic data only
+> - Not connected to real customer orders; no production usage is claimed
 
 ## The problem
 
@@ -16,7 +22,7 @@ In an installation business, an order can *look* ready to go while something is 
 
 ## The system
 
-A full-stack Next.js system I built over 14 months for Retzef, a wallpaper-installation business.
+A full-stack Next.js system built as an independent SaaS project.
 
 | | |
 |---|---|
@@ -46,10 +52,10 @@ flowchart LR
 
 | Decision | Why |
 |---|---|
-| **The workflow is an explicit state machine** ([`lib/status-machine.ts`](lib/status-machine.ts)) | Every allowed transition is listed in one place, so "can this order go from X to Y?" has a single, testable answer. In production the API routes and the workflow and status-recalculation services all call it. |
+| **The workflow is an explicit state machine** ([`lib/status-machine.ts`](lib/status-machine.ts)) | Every allowed transition is listed in one place, so "can this order go from X to Y?" has a single, testable answer. The API routes and the workflow and status-recalculation services all call it. |
 | **Guards return reasons, not booleans** ([`lib/status-guards.ts`](lib/status-guards.ts), [`lib/workflow-requirements.ts`](lib/workflow-requirements.ts)) | A blocked button that doesn't say why creates support calls. Each guard returns the missing prerequisites, such as unprepared items, no delivery date or an outstanding balance, and the UI shows them. |
 | **Departure requires full payment and a date** | The most expensive mistake is a truck leaving for an unpaid or unscheduled job. The rule lives in the domain layer, not in a form. |
-| **Legacy statuses map forward** ([`domain/status/legacyStatusMap.ts`](domain/status/legacyStatusMap.ts)) | The status model was redesigned while real orders existed. Old statuses still display and resolve to their new equivalents, but nothing can create them anymore. |
+| **Legacy statuses map forward** ([`domain/status/legacyStatusMap.ts`](domain/status/legacyStatusMap.ts)) | The status model was redesigned. Legacy statuses still display and resolve to their new equivalents, but nothing can create them anymore. |
 | **Rules are plain functions** | The workflow rules depend only on the Prisma status enum, not on Next.js or the database client, so API routes, workers and tests all call the same code. |
 
 ## What's in this repo
@@ -64,7 +70,7 @@ prisma/         Schema (81 models) and migrations
 tests/          Vitest unit and integration tests, Playwright e2e
 ios/            OrdexApp: SwiftUI companion app (XcodeGen project)
 infra/          Local WooCommerce test store (WordPress Playground)
-k8s/            Kubernetes manifests (example secrets only)
+k8s/            Infrastructure manifests (examples only)
 docs/release/   Release, deployment and tenant-isolation notes
 demo/           Single-file portfolio demo with fictional orders
 ```
@@ -109,4 +115,4 @@ All demo and seed data is fictional. No credentials are committed: configuration
 
 **License:** [MIT](LICENSE). Security issues: see [SECURITY.md](SECURITY.md).
 
-The repository was published as a clean snapshot of the production codebase. The development history (1,750+ commits) stays private.
+This repository is a curated snapshot of the codebase for portfolio/demo purposes. It is not connected to real customer data or live production systems. The development history (1,750+ commits) stays private.
