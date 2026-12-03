@@ -84,3 +84,45 @@ favicon_io*/
 
 # Local one-time admin invitation written by scripts/dev-setup.sh
 .dev-invite.json
+
+# Privacy / security policy (hardening, 2026-12)
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.cer
+*.jks
+*.keystore
+*.mobileprovision
+id_rsa*
+id_ed25519*
+secrets/
+secrets.json
+credentials*.json
+token.json
+service-account*.json
+serviceAccount*.json
+*-adminsdk-*.json
+google-services.json
+GoogleService-Info*.plist
+Secrets.xcconfig
+Config.xcconfig
+*.tfstate
+*.tfstate.*
+*.tfvars
+.firebase/
+.config/configstore/
+*.bak
+*.backup
+*.orig
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.sql.gz
+*.dump
+venv/
+.venv/
+env/
+__pycache__/
